@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "c60556bd-4eb6-4b6a-9b41-11918d4d7b8b",
+    "name": "FlipPlay REST API",
+    "description": "CRUD media, title search, user collections, and validation failure scenarios.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "List users (capture demo user ID)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Users are listed', function () { pm.response.to.have.status(200); });",
+              "const body = pm.response.json();",
+              "if (body.data && body.data.length > 0) { pm.collectionVariables.set('user_id', body.data[0].id); }"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/users",
+          "host": ["{{base_url}}"],
+          "path": ["users"]
+        }
+      }
+    },
+    {
+      "name": "List media",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/media",
+          "host": ["{{base_url}}"],
+          "path": ["media"]
+        }
+      }
+    },
+    {
+      "name": "Show demo user",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Create media (capture ID and title)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Media created', function () { pm.response.to.have.status(201); });",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('media_id', body.data.id);",
+              "pm.collectionVariables.set('media_title', body.data.title);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman Demo {{$timestamp}}\",\n  \"type\": \"anime\",\n  \"genre\": \"Adventure\",\n  \"rating\": 8.5,\n  \"release_year\": 2025,\n  \"total_episodes\": 12,\n  \"studio\": \"Northstar Studio\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/media",
+          "host": ["{{base_url}}"],
+          "path": ["media"]
+        }
+      }
+    },
+    {
+      "name": "Search media by title",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/media?search={{media_title}}",
+          "host": ["{{base_url}}"],
+          "path": ["media"],
+          "query": [{"key": "search", "value": "{{media_title}}"}]
+        }
+      }
+    },
+    {
+      "name": "Show media with collecting users",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/media/{{media_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["media", "{{media_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Update media",
+      "request": {
+        "method": "PATCH",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"genre\": \"Adventure and Fantasy\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/media/{{media_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["media", "{{media_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Add media to user collection",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media_id\": {{media_id}}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}/collection",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}", "collection"]
+        }
+      }
+    },
+    {
+      "name": "Add duplicate media (expect 409)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Duplicate collection entry is rejected', function () { pm.response.to.have.status(409); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"media_id\": {{media_id}}\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}/collection",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}", "collection"]
+        }
+      }
+    },
+    {
+      "name": "Show user collection",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}/collection",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}", "collection"]
+        }
+      }
+    },
+    {
+      "name": "Remove media from collection",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/users/{{user_id}}/collection/{{media_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["users", "{{user_id}}", "collection", "{{media_id}}"]
+        }
+      }
+    },
+    {
+      "name": "Create media with empty title (expect 422)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Empty title is rejected', function () { pm.response.to.have.status(422); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"\",\n  \"type\": \"anime\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/media",
+          "host": ["{{base_url}}"],
+          "path": ["media"]
+        }
+      }
+    },
+    {
+      "name": "Delete media",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/media/{{media_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["media", "{{media_id}}"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://127.0.0.1:8000/api"},
+    {"key": "user_id", "value": ""},
+    {"key": "media_id", "value": ""},
+    {"key": "media_title", "value": ""}
+  ]
+}

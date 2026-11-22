@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipVerse — FlipPlay Entertainment Hub</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS Kustom (Shared) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white min-h-screen flex flex-col">
+
+  <!-- ========================================================================
+       NAVIGASI / HEADER
+       ======================================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-card/80 backdrop-blur-md border-b border-custom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="index.html" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl btn-gradient flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <span class="text-2xl font-black tracking-tight text-main-color">Flip<span class="text-gradient">Play</span></span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8 font-medium">
+          <a href="index.html" class="text-muted-color hover:text-primary-custom transition-colors">Beranda</a>
+          <a href="flipverse.html" class="text-primary-custom transition-colors font-semibold">FlipVerse</a>
+        </nav>
+
+        <!-- Tombol Aksi & Mode Tema -->
+        <div class="hidden md:flex items-center gap-4">
+          <button id="theme-toggle" class="p-2.5 rounded-xl border border-custom text-muted-color hover:text-primary-custom transition-colors" aria-label="Toggle tema">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <a href="index.html#kontak" class="px-5 py-2.5 rounded-xl font-semibold btn-gradient shadow-lg">Daftar Gratis</a>
+        </div>
+
+        <!-- Mobile: Toggle Tema + Hamburger -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="theme-toggle-mobile" class="p-2 rounded-lg text-muted-color" aria-label="Toggle tema">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <button id="menu-btn" class="p-2 rounded-lg text-main-color focus:outline-none" aria-label="Menu navigasi">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Menu (hidden by default) -->
+      <nav id="mobile-menu" class="md:hidden hidden pb-4 border-t border-custom pt-4 space-y-2">
+        <a href="index.html" class="block px-4 py-2 rounded-lg text-muted-color hover:bg-card transition-colors">Beranda</a>
+        <a href="flipverse.html" class="block px-4 py-2 rounded-lg text-primary-custom bg-primary-custom/10 font-medium">FlipVerse</a>
+        <a href="index.html#kontak" class="block px-4 py-2 mt-2 rounded-xl text-center font-semibold btn-gradient">Daftar Gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT
+       ======================================================================== -->
+  <main class="flex-grow pt-28 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- ====================== HERO MINI ====================== -->
+      <section class="text-center mb-12">
+        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-primary-custom/10 text-primary-custom mb-4">
+          <i class="fa-solid fa-compass"></i> FlipPlay Content Explorer
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
+          The <span class="text-gradient">FlipVerse</span>
+        </h1>
+        <p class="max-w-2xl mx-auto text-muted-color text-base sm:text-lg">
+          Jelajahi tayangan terbaik berdasarkan vibe-mu. Cari judul favorit atau pilih Aura yang sesuai suasana hatimu saat ini.
+        </p>
+      </section>
+
+      <!-- ====================== SEARCH & AURA FILTER BAR ====================== -->
+      <section class="mb-10">
+
+        <!-- Unified Search Input -->
+        <div class="relative max-w-2xl mx-auto mb-6">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-muted-color"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Cari anime favorit (contoh: Titan, Death Note, Frieren)..."
+            class="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-card border border-custom text-main-color placeholder:text-muted-color focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition-all"
+          >
+          <!-- Tombol clear search -->
+          <button id="clear-search" class="absolute right-4 top-1/2 -translate-y-1/2 text-muted-color hover:text-primary-custom transition-colors hidden" aria-label="Hapus pencarian">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Aura Buttons -->
+        <div class="flex flex-wrap justify-center gap-3" id="aura-container">
+          <button class="aura-btn active px-4 py-2 rounded-full border border-custom text-sm font-semibold transition-all hover:scale-105" data-aura="all">
+            <i class="fa-solid fa-border-all mr-1.5"></i>Semua
+          </button>
+          <button class="aura-btn px-4 py-2 rounded-full border border-custom text-sm font-semibold text-muted-color hover:text-main-color transition-all hover:scale-105" data-aura="high-energy">
+            <span class="mr-1.5">🔥</span>High Energy
+          </button>
+          <button class="aura-btn px-4 py-2 rounded-full border border-custom text-sm font-semibold text-muted-color hover:text-main-color transition-all hover:scale-105" data-aura="melancholy">
+            <span class="mr-1.5">💜</span>Melancholy
+          </button>
+          <button class="aura-btn px-4 py-2 rounded-full border border-custom text-sm font-semibold text-muted-color hover:text-main-color transition-all hover:scale-105" data-aura="binge-mode">
+            <span class="mr-1.5">📺</span>Binge Mode
+          </button>
+          <button class="aura-btn px-4 py-2 rounded-full border border-custom text-sm font-semibold text-muted-color hover:text-main-color transition-all hover:scale-105" data-aura="mind-bender">
+            <span class="mr-1.5">🧠</span>Mind Bender
+          </button>
+          <button class="aura-btn px-4 py-2 rounded-full border border-custom text-sm font-semibold text-muted-color hover:text-main-color transition-all hover:scale-105" data-aura="cozy-vibes">
+            <span class="mr-1.5">☕</span>Cozy Vibes
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================== STATUS BAR (jumlah hasil) ====================== -->
+      <div id="status-bar" class="flex items-center justify-between mb-6">
+        <p class="text-sm text-muted-color">
+          Menampilkan <span id="result-count" class="font-bold text-primary-custom">0</span> anime
+        </p>
+        <p id="active-filter-label" class="text-sm text-muted-color hidden">
+          Aura: <span class="font-semibold text-main-color" id="filter-name"></span>
+        </p>
+      </div>
+
+      <!-- ====================== LOADING STATE (Skeleton Cards) ====================== -->
+      <div id="loading-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+        <!-- Skeleton cards di-generate oleh JavaScript -->
+      </div>
+
+      <!-- ====================== ERROR STATE ====================== -->
+      <div id="error-container" class="hidden">
+        <div class="text-center py-20">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-red-500/10 mb-6">
+            <i class="fa-solid fa-triangle-exclamation text-red-500 text-3xl animate-pulse-glow"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Gagal Memuat Data</h3>
+          <p id="error-message" class="text-muted-color mb-6 max-w-md mx-auto">
+            Terjadi kendala saat mengambil data anime. Silakan klik tombol di bawah untuk mencoba kembali.
+          </p>
+          <button id="retry-btn" class="px-6 py-3 rounded-xl font-semibold btn-gradient shadow-lg hover:shadow-xl transition-shadow">
+            <i class="fa-solid fa-arrow-rotate-right mr-2"></i>Coba Lagi
+          </button>
+        </div>
+      </div>
+
+      <!-- ====================== EMPTY STATE ====================== -->
+      <div id="empty-container" class="hidden">
+        <div class="text-center py-20">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary-custom/10 mb-6">
+            <i class="fa-solid fa-ghost text-primary-custom text-3xl"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Tidak Ada Hasil</h3>
+          <p class="text-muted-color max-w-md mx-auto">
+            Anime yang kamu cari tidak ditemukan. Coba kata kunci lain atau pilih tombol Semua.
+          </p>
+        </div>
+      </div>
+
+      <!-- ====================== ANIME GRID ====================== -->
+      <div id="anime-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
+        <!-- Cards di-render secara dinamis oleh js/app.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-custom bg-card py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-color text-sm">
+      <p>&copy; 2026 FlipPlay. Seluruh hak cipta dilindungi undang-undang.</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT EKSTERNAL
+       ======================================================================== -->
+  <script src="js/theme.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

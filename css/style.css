@@ -1,0 +1,157 @@
+/* ==========================================================================
+   FlipPlay — Stylesheet Utama (Shared antara index.html & vibe-grid.html)
+   ==========================================================================
+   File ini berisi SEMUA CSS kustom yang sebelumnya inline di dalam <style>.
+   Digunakan bersama oleh kedua halaman agar tampilan konsisten.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. VARIABEL WARNA (CSS Custom Properties)
+   --------------------------------------------------------------------------
+   Menggunakan CSS Variables agar warna bisa diubah secara terpusat.
+   Mode terang (default) dan mode gelap (.dark) menggunakan variabel yang sama
+   dengan nilai yang berbeda, sehingga semua elemen otomatis berubah warna.
+   ========================================================================== */
+:root {
+  /* Warna Utama / Primer (Ungu) */
+  --primary: #8b5cf6;
+  --primary-hover: #7c3aed;
+  --primary-light: #ddd6fe;
+
+  /* Warna Aksen / Sekunder (Pink) */
+  --accent: #ec4899;
+  --accent-hover: #db2777;
+
+  /* Warna Latar Belakang & Teks — Mode Terang */
+  --bg-main: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+
+  /* Gradien Utama */
+  --grad-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+}
+
+/* Overrides untuk Mode Gelap — Variabel yang sama, nilai berbeda */
+.dark {
+  --bg-main: #060116;
+  --bg-card: #1e293b;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #334155;
+}
+
+/* ==========================================================================
+   2. BASE STYLES
+   --------------------------------------------------------------------------
+   Styling dasar untuk body — font, warna latar, dan transisi smooth
+   saat berpindah antara mode terang/gelap.
+   ========================================================================== */
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* ==========================================================================
+   3. UTILITY CLASSES KUSTOM
+   --------------------------------------------------------------------------
+   Class-class pendek yang memetakan langsung ke CSS Variables.
+   Digunakan di HTML sebagai pengganti Tailwind class untuk warna kustom.
+   ========================================================================== */
+.bg-main          { background-color: var(--bg-main); }
+.bg-card          { background-color: var(--bg-card); }
+.text-main-color  { color: var(--text-main); }
+.text-muted-color { color: var(--text-muted); }
+.border-custom    { border-color: var(--border-color); }
+
+/* Warna Primer untuk elemen interaktif */
+.bg-primary-custom       { background-color: var(--primary); }
+.bg-primary-custom:hover { background-color: var(--primary-hover); }
+.text-primary-custom     { color: var(--primary); }
+.text-accent-custom      { color: var(--accent); }
+.border-primary-custom   { border-color: var(--primary); }
+
+/* ==========================================================================
+   4. TEKS & TOMBOL GRADIEN
+   --------------------------------------------------------------------------
+   Efek gradien yang digunakan untuk judul, tombol CTA, dan badge.
+   ========================================================================== */
+
+/* Teks dengan efek gradien (ungu → pink) */
+.text-gradient {
+  background: var(--grad-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Tombol dengan background gradien + efek hover naik */
+.btn-gradient {
+  background: var(--grad-primary);
+  color: #ffffff;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.btn-gradient:hover {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   5. ANIMASI — Khusus Halaman Vibe Grid
+   --------------------------------------------------------------------------
+   Kumpulan animasi CSS untuk membuat halaman lebih hidup dan interaktif.
+   ========================================================================== */
+
+/* Animasi card muncul: fade in + slide up */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+/* Animasi shimmer untuk skeleton loading (efek berkilau) */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--border-color) 25%, var(--bg-main) 50%, var(--border-color) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 0.5rem;
+}
+
+/* Animasi pulse glow untuk ikon error */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   6. KOMPONEN — Khusus Halaman Vibe Grid
+   --------------------------------------------------------------------------
+   Styling untuk card anime dan tombol filter aura.
+   ========================================================================== */
+
+/* Card anime: efek hover naik + shadow ungu */
+.anime-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.anime-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(139, 92, 246, 0.2);
+}
+
+/* Tombol aura: state aktif berubah jadi gradien */
+.aura-btn.active {
+  background: var(--grad-primary);
+  color: #ffffff;
+  border-color: transparent;
+}

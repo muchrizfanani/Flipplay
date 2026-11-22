@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Platform Hiburan Digital</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- CSS Kustom (Shared) -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+
+  <!-- NAVIGASI / HEADER -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-card/80 backdrop-blur-md border-b border-custom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl btn-gradient flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-purple-500/20 group-hover:scale-105 transition-transform">
+            <i class="fa-solid fa-play"></i>
+          </div>
+          <span class="text-2xl font-black tracking-tight text-main-color">Flip<span class="text-gradient">Play</span></span>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden md:flex items-center gap-8 font-medium">
+          <a href="#beranda" class="text-primary-custom transition-colors">Beranda</a>
+          <a href="#layanan" class="text-muted-color hover:text-primary-custom transition-colors">Layanan</a>
+          <a href="#konten-populer" class="text-muted-color hover:text-primary-custom transition-colors">Konten Populer</a>
+          <a href="#harga" class="text-muted-color hover:text-primary-custom transition-colors">Harga</a>
+          <a href="#kontak" class="text-muted-color hover:text-primary-custom transition-colors">Kontak</a>
+          <a href="flipverse.html" class="text-muted-color hover:text-primary-custom transition-colors">FlipVerse</a>
+        </nav>
+
+        <!-- Tombol Aksi & Mode Tema -->
+        <div class="hidden md:flex items-center gap-4">
+          <button id="theme-toggle" class="p-2.5 rounded-xl border border-custom text-muted-color hover:text-primary-custom transition-colors">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <a href="#kontak" class="px-5 py-2.5 rounded-xl font-semibold btn-gradient shadow-lg">Daftar Gratis</a>
+        </div>
+
+        <!-- Mobile Hamburger Button -->
+        <div class="md:hidden flex items-center gap-2">
+          <button id="theme-toggle-mobile" class="p-2 rounded-lg text-muted-color">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:block"></i>
+          </button>
+          <button id="menu-btn" class="p-2 rounded-lg text-main-color focus:outline-none">
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Mobile Menu -->
+      <nav id="mobile-menu" class="md:hidden hidden pb-4 border-t border-custom pt-4 space-y-2">
+        <a href="#beranda" class="block px-4 py-2 rounded-lg text-primary-custom bg-primary-custom/10 font-medium">Beranda</a>
+        <a href="#layanan" class="block px-4 py-2 rounded-lg text-muted-color hover:bg-card transition-colors">Layanan</a>
+        <a href="#harga" class="block px-4 py-2 rounded-lg text-muted-color hover:bg-card transition-colors">Harga</a>
+        <a href="#kontak" class="block px-4 py-2 rounded-lg text-muted-color hover:bg-card transition-colors">Kontak</a>
+        <a href="flipverse.html" class="block px-4 py-2 rounded-lg text-muted-color hover:bg-card transition-colors">FlipVerse</a>
+        <a href="#kontak" class="block px-4 py-2 mt-2 rounded-xl text-center font-semibold btn-gradient">Daftar Gratis</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="beranda" class="pt-32 pb-20 md:pt-40 md:pb-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-primary-custom/10 text-primary-custom mb-6">
+        <i class="fa-solid fa-sparkles"></i> Platform Entertainment Serba Ada
+      </span>
+      <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight mb-6">
+        Nonton & Baca <br class="hidden sm:inline">
+        <span class="text-gradient">Dalam Satu Aplikasi</span>
+      </h1>
+      <p class="max-w-2xl mx-auto text-base sm:text-lg text-muted-color mb-8">
+        Nikmati ribuan judul Anime, Drama Series, Manga, dan Light Novel favoritmu secara fleksibel kapan saja dan di mana saja.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="#harga" class="px-8 py-3.5 rounded-xl font-bold btn-gradient shadow-lg">Mulai Sekarang</a>
+        <a href="#layanan" class="px-8 py-3.5 rounded-xl font-bold border border-custom hover:bg-card transition-colors">Eksplor Layanan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION LAYANAN -->
+  <section id="layanan" class="py-20 border-t border-custom bg-card/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold mb-4">Layanan Unggulan Kami</h2>
+        <p class="text-muted-color">Didesain khusus untuk memberikan pengalaman hiburan terlengkap bagi pecinta kultur pop digital.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Kartu Layanan 1 -->
+        <div class="p-6 rounded-2xl bg-card border border-custom hover:border-primary-custom transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-primary-custom/10 text-primary-custom flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-tv"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Anime Streaming</h3>
+          <p class="text-muted-color text-sm">Ribuan anime episode lengkap dengan kualitas tinggi dan takarir Bahasa Indonesia.</p>
+        </div>
+
+        <!-- Kartu Layanan 2 -->
+        <div class="p-6 rounded-2xl bg-card border border-custom hover:border-primary-custom transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-primary-custom/10 text-primary-custom flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-film"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Drama Series</h3>
+          <p class="text-muted-color text-sm">Serial drama populer dari Korea, Jepang, dan China terbaru yang rilis setiap minggu.</p>
+        </div>
+
+        <!-- Kartu Layanan 3 -->
+        <div class="p-6 rounded-2xl bg-card border border-custom hover:border-primary-custom transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-primary-custom/10 text-primary-custom flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Manga Reader</h3>
+          <p class="text-muted-color text-sm">Pembaca manga interaktif dengan pembaruan bab harian dari komik terpopuler.</p>
+        </div>
+
+        <!-- Kartu Layanan 4 -->
+        <div class="p-6 rounded-2xl bg-card border border-custom hover:border-primary-custom transition-all hover:-translate-y-1">
+          <div class="w-12 h-12 rounded-xl bg-primary-custom/10 text-primary-custom flex items-center justify-center text-xl mb-4">
+            <i class="fa-solid fa-feather"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2">Light Novel</h3>
+          <p class="text-muted-color text-sm">Perpustakaan novel ringan terjemahan resmi dengan penanda halaman otomatis.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION HARGA / PAKET -->
+  <section id="harga" class="py-20 border-t border-custom">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <h2 class="text-3xl font-bold mb-4">Pilih Paket Langganan</h2>
+        <p class="text-muted-color">Mulai dari akses gratis hingga fitur penuh tanpa batas.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Paket Basic -->
+        <div class="p-8 rounded-2xl bg-card border border-custom flex flex-col">
+          <h3 class="text-xl font-bold mb-2">Basic</h3>
+          <p class="text-muted-color text-sm mb-6">Cocok untuk pengguna pemula</p>
+          <div class="text-4xl font-extrabold mb-6">Gratis</div>
+          <ul class="space-y-3 text-sm text-muted-color mb-8 flex-grow">
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Kualitas 720p HD</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Disertai Iklan</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Akses Konten Standar</li>
+          </ul>
+          <button class="w-full py-3 rounded-xl border border-custom font-semibold hover:bg-main transition-colors">Gunakan Gratis</button>
+        </div>
+
+        <!-- Paket Premium -->
+        <div class="p-8 rounded-2xl bg-card border-2 border-primary-custom relative flex flex-col shadow-xl">
+          <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full text-xs font-bold btn-gradient">Paling Populer</span>
+          <h3 class="text-xl font-bold mb-2">Premium</h3>
+          <p class="text-muted-color text-sm mb-6">Pilihan terbaik untuk penggemar</p>
+          <div class="text-4xl font-extrabold mb-6">Rp49.000<span class="text-sm font-normal text-muted-color">/bln</span></div>
+          <ul class="space-y-3 text-sm text-muted-color mb-8 flex-grow">
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Kualitas Full HD 1080p</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Tanpa Iklan</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Unduh & Mode Offline</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Akses Seluruh Katalog</li>
+          </ul>
+          <button class="w-full py-3 rounded-xl font-semibold btn-gradient shadow-md">Langganan Sekarang</button>
+        </div>
+
+        <!-- Paket Ultra -->
+        <div class="p-8 rounded-2xl bg-card border border-custom flex flex-col">
+          <h3 class="text-xl font-bold mb-2">Ultra 4K</h3>
+          <p class="text-muted-color text-sm mb-6">Pengalaman sinematik maksimal</p>
+          <div class="text-4xl font-extrabold mb-6">Rp89.000<span class="text-sm font-normal text-muted-color">/bln</span></div>
+          <ul class="space-y-3 text-sm text-muted-color mb-8 flex-grow">
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Kualitas Ultra HD 4K + HDR</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Multi-device (Hingga 5 Perangkat)</li>
+            <li><i class="fa-solid fa-check text-primary-custom mr-2"></i> Early Access Episode Baru</li>
+          </ul>
+          <button class="w-full py-3 rounded-xl border border-custom font-semibold hover:bg-main transition-colors">Pilih Ultra</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-custom bg-card py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-muted-color text-sm">
+      <p>&copy; 2026 FlipPlay. Seluruh hak cipta dilindungi undang-undang.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT (Eksternal) -->
+  <script src="js/theme.js"></script>
+</body>
+</html>
