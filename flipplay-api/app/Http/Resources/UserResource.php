@@ -19,6 +19,7 @@ class UserResource extends JsonResource
             'name' => $this->name,
             'email' => $this->email,
             'subscription_tier' => $this->subscription_tier,
+            'role' => $this->role,
             'media' => MediaResource::collection($this->whenLoaded('media')),
         ];
     }

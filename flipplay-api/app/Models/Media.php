@@ -22,6 +22,7 @@ class Media extends Model
         'studio',
         'total_chapters',
         'author',
+        'poster_path',
     ];
 
     protected function casts(): array

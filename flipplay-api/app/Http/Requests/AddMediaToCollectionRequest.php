@@ -8,7 +8,7 @@ class AddMediaToCollectionRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return $this->user('api')?->is($this->route('user')) ?? false;
     }
 
     public function rules(): array

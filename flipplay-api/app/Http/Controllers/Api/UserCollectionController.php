@@ -8,17 +8,22 @@ use App\Http\Resources\UserResource;
 use App\Models\Media;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpKernel\Exception\HttpException;
 
 class UserCollectionController extends Controller
 {
-    public function index(User $user): UserResource
+    public function index(Request $request, User $user): UserResource
     {
+        $this->authorizeOwner($request, $user);
+
         return new UserResource($user->load('media'));
     }
 
     public function store(AddMediaToCollectionRequest $request, User $user): JsonResponse|UserResource
     {
+        $this->authorizeOwner($request, $user);
         $mediaId = $request->validated('media_id');
 
         $attached = DB::transaction(function () use ($user, $mediaId): bool {
@@ -44,8 +49,10 @@ class UserCollectionController extends Controller
             ->setStatusCode(201);
     }
 
-    public function destroy(User $user, Media $media): JsonResponse
+    public function destroy(Request $request, User $user, Media $media): JsonResponse
     {
+        $this->authorizeOwner($request, $user);
+
         $removed = DB::transaction(function () use ($user, $media): bool {
             $lockedUser = User::query()->lockForUpdate()->findOrFail($user->getKey());
 
@@ -65,5 +72,12 @@ class UserCollectionController extends Controller
         }
 
         return response()->json([], 204);
+    }
+
+    private function authorizeOwner(Request $request, User $user): void
+    {
+        if (! $request->user()->is($user)) {
+            throw new HttpException(403, 'You may only access your own collection.');
+        }
     }
 }
